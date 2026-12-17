@@ -84,14 +84,14 @@ class Speaker(context: Context, private val offlineOnly: Boolean = false) {
     }
 
     private fun speakWithSystem(text: String, onDone: () -> Unit) {
-        usedSystem = true
-        speakingWithKokoro = false
-        speakingWithSystem = true
-        measurable = false
-        // Replies are in English, so read them with an English voice whatever the phone's language is.
-        system.locale = java.util.Locale.forLanguageTag(ReplyLanguage.englishTag())
-        system.speak(text, onDone)
-    }
+    usedSystem = true
+    speakingWithKokoro = false
+    speakingWithSystem = true
+    measurable = false
+    // Use Turkish voice
+    system.locale = java.util.Locale.forLanguageTag("tr-TR")
+    system.speak(text, onDone)
+}
 
     /**
      * Says that [text] will be spoken straight after the current speech, so the voice can make it
